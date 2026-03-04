@@ -1,0 +1,71 @@
+# Paper Radar 配置文件
+
+# 用户信息
+user:
+  name: "Dr. Yuan"
+  email: "your_email@example.com"  # 请修改为您的邮箱
+
+# 研究关键词（用于筛选相关文章）
+keywords:
+  primary:
+    - "brain metastasis"
+    - "immune response"
+    - "immunotherapy"
+    - "metastasis"
+    - "microglia"
+    - "therapy"
+    - "tumor immunity"
+    - "tumor microenvironment"
+
+  secondary:
+    - "glioblastoma"
+    - "blood-brain barrier"
+    - "tumor associated macrophage"
+    - "PD-1"
+    - "PD-L1"
+    - "CTLA-4"
+    - "CAR-T"
+    - "checkpoint inhibitor"
+
+# 追踪的期刊列表
+journals:
+  top_tier:
+    - "Nature"
+    - "Science"
+    - "Cell"
+    - "Nature Medicine"
+    - "Nature Immunology"
+    - "Nature Cancer"
+    - "Nature Neuroscience"
+
+  cancer_immunology:
+    - "Cancer Cell"
+    - "Cancer Discovery"
+    - "Immunity"
+    - "Cancer Immunology Research"
+    - "Journal for ImmunoTherapy of Cancer"
+
+  clinical:
+    - "New England Journal of Medicine"
+    - "Lancet"
+    - "Lancet Oncology"
+    - "JAMA"
+    - "JAMA Oncology"
+    - "Journal of Clinical Oncology"
+
+# 输出设置
+output:
+  markdown_dir: "~/paper_radar/reports"
+  send_email: true
+
+# 邮件设置（需要配置SMTP）
+email:
+  smtp_server: "smtp.gmail.com"  # 根据您的邮箱提供商修改
+  smtp_port: 587
+  use_tls: true
+  # 邮件凭证将从环境变量读取：PAPER_RADAR_EMAIL, PAPER_RADAR_PASSWORD
+
+# 运行时间
+schedule:
+  time: "08:00"  # 每天早上8点
+  timezone: "America/Los_Angeles"  # 请根据您的时区修改

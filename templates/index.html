@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper Radar - Dr. Yuan's Research Tracker</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="header-left">
+                <h1>Paper Radar</h1>
+                <p class="subtitle">Cancer Immunotherapy & Brain Metastasis Research</p>
+            </div>
+            <div class="header-right">
+                <span id="last-update" class="last-update">Last updated: Loading...</span>
+                <button id="refresh-btn" onclick="refreshPapers()">Refresh</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Search</h3>
+                <input type="text" id="search-box" placeholder="Search articles..." onkeyup="filterPapers()">
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Filter by Journal</h3>
+                <select id="journal-filter">
+                    <option value="all">All Journals</option>
+                    <optgroup label="Nature Series">
+                    </optgroup>
+                    <optgroup label="Cell Series">
+                    </optgroup>
+                    <optgroup label="Science Series">
+                    </optgroup>
+                    <optgroup label="Review Series">
+                    </optgroup>
+                    <optgroup label="Clinical Journals">
+                    </optgroup>
+                    <optgroup label="Other Journals">
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Filter by Time</h3>
+                <select id="time-filter">
+                    <option value="all">All Time</option>
+                    <option value="1">Last 1 Day</option>
+                    <option value="3">Last 3 Days</option>
+                    <option value="7">Last 1 Week</option>
+                    <option value="14">Last 2 Weeks</option>
+                    <option value="30">Last 1 Month</option>
+                    <option value="90">Last 3 Months</option>
+                    <option value="180">Last 6 Months</option>
+                    <option value="365">Last 1 Year</option>
+                </select>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Filter by Keyword</h3>
+                <select id="keyword-filter">
+                    <option value="all">All Keywords</option>
+                </select>
+            </div>
+
+            <div class="sidebar-section stats-section">
+                <h3>Statistics</h3>
+                <div class="stat-item">
+                    <span class="stat-label">Total Articles</span>
+                    <span class="stat-value" id="total-papers">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Today</span>
+                    <span class="stat-value" id="today-papers">0</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Loading papers...</p>
+            </div>
+
+            <div id="papers-container" class="papers-list"></div>
+
+            <div id="no-results" class="no-papers" style="display: none;">
+                No matching articles found
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js?v=4"></script>
+</body>
+</html>
